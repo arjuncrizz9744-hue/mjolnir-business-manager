@@ -1,0 +1,11 @@
+{
+  "name": "MJÖLNIR Business Manager",
+  "short_name": "MJÖLNIR",
+  "description": "Offline stock and billing manager for MJÖLNIR snacks",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10090c",
+  "theme_color": "#16090d",
+  "icons": []
+}
