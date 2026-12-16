@@ -6,38 +6,85 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>MJÖLNIR Business Manager</title>
 <style>
-:root{--bg:#10090c;--panel:#1b1015;--panel2:#24131a;--red:#c92742;--red2:#8f1830;--text:#fff4f5;--muted:#c5aeb4;--line:#49232e;--good:#75d6a0;--warn:#ffd078}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#1a0b11,#0c080a 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}header{padding:20px 17px 14px;background:linear-gradient(110deg,#350e1b,#16090d);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}header .brand{font-size:23px;font-weight:900;letter-spacing:1.5px}header small{color:#e5aab6;display:block;margin-top:2px}.wrap{max-width:760px;margin:auto;padding:15px}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#160b10;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.tabs button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px 2px;flex:1}.tabs button.active{color:#ff8296}.tabs span{display:block;font-size:19px;margin-bottom:2px}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(120deg,#571426,#241018);border:1px solid #793047;border-radius:18px;padding:18px;margin-bottom:14px}.hero h1{font-size:20px;margin:0 0 5px}.hero p{margin:0;color:#f0c4cd;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:11px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:5px}.section-title{font-size:17px;font-weight:800;margin:20px 0 10px}.muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:#e4b9c2;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #60303d;background:#10090c;color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:#ed526d}button.primary,button.secondary,button.danger{border:0;border-radius:11px;padding:12px 14px;font-weight:750;font-size:14px;cursor:pointer}button.primary{background:linear-gradient(120deg,#e33d59,#9e1c38);color:white;width:100%}button.secondary{background:#38202a;color:#ffe9ed;border:1px solid #683344}button.danger{background:#54202b;color:#ffdfe5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions>*{flex:1}.item{padding:12px 0;border-bottom:1px solid #39202a}.item:last-child{border:0}.price{font-weight:800;color:#ff9bab}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#3a2029;color:#ffc1cb}.empty{padding:25px;text-align:center;color:var(--muted)}.hidden{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.invoice-preview{background:white;color:#171217;border-radius:12px;padding:18px;margin-top:12px}.invoice-preview h2{color:#a51f3c;margin:0}.invoice-preview table{width:100%;border-collapse:collapse;font-size:12px;margin-top:15px}.invoice-preview th,.invoice-preview td{border-bottom:1px solid #ddd;padding:8px 4px;text-align:left}.invoice-preview th:last-child,.invoice-preview td:last-child{text-align:right}.invoice-preview .total{text-align:right;font-size:18px;font-weight:800;margin-top:14px}.note{background:#291923;border-left:3px solid var(--red);padding:10px;border-radius:7px;color:#e9cbd1;font-size:12px;margin:10px 0}.stockline{display:flex;justify-content:space-between;gap:8px;font-size:13px}.smallbtn{padding:7px 10px!important;font-size:12px!important}.ledger-table,.bill-grid-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.ledger-table th,.ledger-table td,.bill-grid-table th,.bill-grid-table td{border-bottom:1px solid #39202a;padding:8px 4px;text-align:left}.ledger-table th:last-child,.ledger-table td:last-child,.bill-grid-table th:last-child,.bill-grid-table td:last-child{text-align:right}
+:root{--bg:#10090c;--panel:#1b1015;--panel2:#24131a;--red:#c92742;--red2:#8f1830;--text:#fff4f5;--muted:#c5aeb4;--line:#49232e;--good:#75d6a0;--warn:#ffd078}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#1a0b11,#0c080a 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}header{padding:20px 17px 14px;background:linear-gradient(110deg,#350e1b,#16090d);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}header .brand{font-size:23px;font-weight:900;letter-spacing:1.5px}header small{color:#e5aab6;display:block;margin-top:2px}.wrap{max-width:760px;margin:auto;padding:15px}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#160b10;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.tabs button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px 2px;flex:1}.tabs button.active{color:#ff8296}.tabs span{display:block;font-size:19px;margin-bottom:2px}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(120deg,#571426,#241018);border:1px solid #793047;border-radius:18px;padding:18px;margin-bottom:14px}.hero h1{font-size:20px;margin:0 0 5px}.hero p{margin:0;color:#f0c4cd;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:11px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:5px}.section-title{font-size:17px;font-weight:800;margin:20px 0 10px}.muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:#e4b9c2;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #60303d;background:#10090c;color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:#ed526d}button.primary,button.secondary,button.danger{border:0;border-radius:11px;padding:12px 14px;font-weight:750;font-size:14px;cursor:pointer}button.primary{background:linear-gradient(120deg,#e33d59,#9e1c38);color:white;width:100%}button.secondary{background:#38202a;color:#ffe9ed;border:1px solid #683344}button.danger{background:#54202b;color:#ffdfe5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions>*{flex:1}.item{padding:12px 0;border-bottom:1px solid #39202a}.item:last-child{border:0}.price{font-weight:800;color:#ff9bab}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#3a2029;color:#ffc1cb}.empty{padding:25px;text-align:center;color:var(--muted)}.hidden{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.invoice-preview{background:white;color:#171217;border-radius:12px;padding:18px;margin-top:12px}.invoice-preview h2{color:#a51f3c;margin:0}.invoice-preview table{width:100%;border-collapse:collapse;font-size:12px;margin-top:15px}.invoice-preview th,.invoice-preview td{border-bottom:1px solid #ddd;padding:8px 4px;text-align:left}.invoice-preview th:last-child,.invoice-preview td:last-child{text-align:right}.invoice-preview .total{text-align:right;font-size:18px;font-weight:800;margin-top:14px}.note{background:#291923;border-left:3px solid var(--red);padding:10px;border-radius:7px;color:#e9cbd1;font-size:12px;margin:10px 0}.stockline{display:flex;justify-content:space-between;gap:8px;font-size:13px}.smallbtn{padding:7px 10px!important;font-size:12px!important}.ledger-table,.bill-grid-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.ledger-table th,.ledger-table td,.bill-grid-table th,.bill-grid-table td{border-bottom:1px solid #39202a;padding:8px 4px;text-align:left}.ledger-table th:last-child,.ledger-table td:last-child,.bill-grid-table th:last-child,.bill-grid-table td:last-child{text-align:right}
 .bill-grid-table input{padding:8px 6px;font-size:14px;border-radius:8px;text-align:right}
 .bill-grid-table th{font-size:11px;color:#e4b9c2;font-weight:700}
 .search-wrap{position:relative}
-.search-results{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#24131a;border:1px solid #793047;border-radius:10px;max-height:210px;overflow-y:auto;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.search-results{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#24131a;border:1px solid #793047;border-radius:10px;max-height:220px;overflow-y:auto;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.6)}
 .search-item{padding:10px 12px;border-bottom:1px solid #39202a;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .search-item:last-child{border-bottom:0}
 .search-item:hover,.search-item:active{background:#38202a}
 .badge-avail{font-size:11px;padding:2px 7px;border-radius:12px;background:#24382c;color:#75d6a0;font-weight:700;display:inline-block;margin-top:2px}
 .badge-zero{font-size:11px;padding:2px 7px;border-radius:12px;background:#3d1f26;color:#ff8296;font-weight:700;display:inline-block;margin-top:2px}
 .bill-total-bar{display:flex;justify-content:space-between;align-items:center;background:#24131a;border:1px solid #683344;border-radius:12px;padding:12px 14px;margin:12px 0}
+.cust-card-box{background:#24131a;border:1px solid #5e2c3b;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.55}
+.id-chip{display:inline-block;background:#3a2029;color:#ff9bab;border:1px solid #6d3547;padding:3px 9px;border-radius:8px;font-weight:800;font-size:12px;letter-spacing:.5px}
 @media(min-width:600px){.wrap{padding:22px}.tabs{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
 @media print{body{background:white;color:#111;padding:0}.no-print,header,.tabs{display:none!important}.wrap{padding:0;max-width:none}.page{display:none!important}#billing.page{display:block!important}#billing .section-title,#billing>.card{display:none!important}#invoicePrint{display:block!important}.invoice-preview{border-radius:0;margin:0;padding:8mm}.invoice-preview h2{color:#9d1834}}
 </style></head><body>
 <header><div class="brand">⚡ MJÖLNIR</div><small>BUSINESS MANAGER · FEEL THE TASTE</small></header>
 <main class="wrap">
-<section id="home" class="page active"><div class="hero"><h1>Business at a glance</h1><p>Stock, van sales and customer billing — works offline on this phone.</p></div><div class="grid"><div class="stat"><small>Warehouse stock</small><strong id="dashWarehouse">0</strong><small>packets</small></div><div class="stat"><small>Vehicle stock</small><strong id="dashVan">0</strong><small>packets</small></div><div class="stat"><small>Today's sales</small><strong id="dashSales">₹0.00</strong></div><div class="stat"><small>Pending amount</small><strong id="dashPending">₹0.00</strong></div></div><div class="section-title">Quick actions</div><div class="grid"><button class="secondary" onclick="go('stock')">＋ Add stock</button><button class="secondary" onclick="go('vehicle')">🚚 Load vehicle</button><button class="secondary" onclick="go('billing')">＋ New bill</button><button class="secondary" onclick="go('ledger')">📒 Customer ledger</button></div><div class="section-title">Product stock</div><div class="card" id="dashProducts"></div></section>
+<section id="home" class="page active"><div class="hero"><h1>Business at a glance</h1><p>Stock, van sales and customer billing — works offline on this phone.</p></div><div class="grid"><div class="stat"><small>Warehouse stock</small><strong id="dashWarehouse">0</strong><small>packets</small></div><div class="stat"><small>Vehicle stock</small><strong id="dashVan">0</strong><small>packets</small></div><div class="stat"><small>Today's sales</small><strong id="dashSales">₹0.00</strong></div><div class="stat"><small>Pending amount</small><strong id="dashPending">₹0.00</strong></div></div><div class="section-title">Quick actions</div><div class="grid"><button class="secondary" onclick="go('stock')">＋ Add stock</button><button class="secondary" onclick="go('vehicle')">🚚 Load vehicle</button><button class="secondary" onclick="go('billing')">＋ New bill</button><button class="secondary" onclick="go('customers')">👤 Customers</button></div><div class="section-title">Product stock</div><div class="card" id="dashProducts"></div></section>
+
 <section id="stock" class="page"><div class="section-title">Add stock to warehouse</div><div class="card"><div class="field"><label>Product</label><select id="stockProduct"></select></div><div class="field"><label>Quantity (packets)</label><input id="stockQty" type="number" min="1" step="1" placeholder="e.g. 100"></div><button class="primary" onclick="addStock()">Add to warehouse</button></div><div class="section-title">Current warehouse stock</div><div class="card" id="warehouseList"></div></section>
+
 <section id="vehicle" class="page"><div class="section-title">Vehicle stock loading</div><div class="card"><div class="field"><label>Product</label><select id="loadProduct"></select></div><div class="field"><label>Quantity to load (packets)</label><input id="loadQty" type="number" min="1" step="1" placeholder="e.g. 30"></div><button class="primary" onclick="loadVehicle()">Load into vehicle</button><div class="note">Loaded quantity is transferred from warehouse stock to vehicle stock.</div></div><div class="section-title">Current vehicle stock</div><div class="card" id="vehicleList"></div></section>
+
+<section id="customers" class="page">
+  <div class="section-title">Add / Edit Customer</div>
+  <div class="card">
+    <div class="row" style="margin-bottom:8px">
+      <span class="muted">Customer ID (Auto / Custom)</span>
+      <span id="custIdPreview" class="id-chip">CUST-0001</span>
+    </div>
+    <div class="field"><label>Customer ID number</label><input id="custIdInput" placeholder="Auto-generated (e.g. CUST-0001) or custom ID"></div>
+    <div class="field"><label>Customer name *</label><input id="cFormName" placeholder="Full name or shop name"></div>
+    <div class="two">
+      <div class="field"><label>Phone number</label><input id="cFormPhone" inputmode="tel" placeholder="Mobile / phone"></div>
+      <div class="field"><label>Location</label><input id="cFormLocation" placeholder="Area / town / landmark"></div>
+    </div>
+    <div class="field"><label>Address</label><textarea id="cFormAddress" rows="2" placeholder="Full postal / shop address"></textarea></div>
+    <div class="two">
+      <div class="field"><label>GST number</label><input id="cFormGst" placeholder="e.g. 32AABCU9603R1ZM" style="text-transform:uppercase"></div>
+      <div class="field"><label>PAN card</label><input id="cFormPan" placeholder="e.g. ABCDE1234F" maxlength="10" style="text-transform:uppercase"></div>
+    </div>
+    <div class="field"><label>Other details</label><input id="cFormOther" placeholder="Shop type, credit limit, contact person, etc."></div>
+    <div class="field"><label>Further details / Notes</label><textarea id="cFormFurther" rows="2" placeholder="Additional remarks or delivery instructions"></textarea></div>
+    <div class="actions">
+      <button class="primary" onclick="saveCustomerRecord()">Save customer</button>
+      <button type="button" class="secondary" onclick="clearCustomerForm()">New / Clear</button>
+    </div>
+  </div>
+
+  <div class="section-title">Search &amp; Customer Directory</div>
+  <div class="card" style="padding:10px 14px">
+    <input id="custDirSearch" placeholder="Search by Customer ID, Name, Phone, Location, GST or PAN..." oninput="renderCustomerDirectory()">
+  </div>
+  <div id="customerDirList" class="card"></div>
+</section>
 
 <section id="billing" class="page">
   <div class="section-title">Create customer bill</div>
   <div class="card">
     <div class="field search-wrap">
-      <label>Search or enter Customer / Shop name</label>
-      <input id="custName" autocomplete="off" placeholder="Type name or phone to search customer..." oninput="onBillCustSearch()" onfocus="onBillCustSearch()">
+      <label>Search or enter Customer / Shop name (or Customer ID / Phone)</label>
+      <input id="custName" autocomplete="off" placeholder="Type ID, name or phone to search..." oninput="onBillCustSearch()" onfocus="onBillCustSearch()">
       <div id="billCustResults" class="search-results hidden"></div>
     </div>
     <div class="two">
+      <div class="field"><label>Customer ID</label><input id="billCustId" placeholder="Auto on save if new" readonly></div>
       <div class="field"><label>Customer phone (optional)</label><input id="custPhone" inputmode="tel" placeholder="Phone number"></div>
+    </div>
+    <div class="two">
+      <div class="field"><label>Location</label><input id="billCustLocation" placeholder="Location"></div>
+      <div class="field"><label>GST number</label><input id="billCustGst" placeholder="GSTIN" style="text-transform:uppercase"></div>
+    </div>
+    <div class="field"><label>Address</label><input id="billCustAddress" placeholder="Customer address"></div>
+    <div class="two">
+      <div class="field"><label>PAN card</label><input id="billCustPan" placeholder="PAN" maxlength="10" style="text-transform:uppercase"></div>
       <div class="field"><label>Price type</label><select id="priceType"><option value="wholesale">Wholesale rate</option><option value="mrp">MRP</option></select></div>
     </div>
+    <div class="field"><label>Other / Further details</label><input id="billCustOther" placeholder="Other details / notes"></div>
 
     <div class="row" style="margin-top:12px">
       <strong style="font-size:14px">Items (Vehicle Available Stock)</strong>
@@ -75,15 +122,16 @@
   <div class="section-title">Customer Ledger</div>
   <div class="card">
     <div class="field search-wrap">
-      <label>Search customer (Name or Phone)</label>
-      <input id="ledgerSearch" autocomplete="off" placeholder="Type customer name or phone..." oninput="onLedgerCustSearch()" onfocus="onLedgerCustSearch()">
+      <label>Search customer (ID, Name, Phone or Location)</label>
+      <input id="ledgerSearch" autocomplete="off" placeholder="Type customer ID, name or phone..." oninput="onLedgerCustSearch()" onfocus="onLedgerCustSearch()">
       <div id="ledgerCustResults" class="search-results hidden"></div>
     </div>
     <div class="field">
       <label>Selected customer</label>
       <select id="ledgerCustomer" onchange="onLedgerSelectChange()"></select>
     </div>
-    <div class="grid">
+    <div id="ledgerCustDetails" class="cust-card-box"></div>
+    <div class="grid" style="margin-top:10px">
       <div class="stat"><small>ആകെ സാധനം വാങ്ങിയത്</small><strong id="ledTotalBilled">₹0.00</strong></div>
       <div class="stat"><small>നൽകിയ പണം</small><strong id="ledTotalPaid">₹0.00</strong></div>
       <div class="stat"><small>ബാക്കി തുക</small><strong id="ledTotalDue">₹0.00</strong></div>
@@ -105,20 +153,77 @@
 
 <section id="history" class="page">
   <div class="section-title">Sales history</div>
-  <div class="card" style="padding:10px 14px"><input id="historySearch" placeholder="Search bill by customer name, phone or invoice ID..." oninput="renderHistory()"></div>
+  <div class="card" style="padding:10px 14px"><input id="historySearch" placeholder="Search bill by ID, customer name, phone or invoice ID..." oninput="renderHistory()"></div>
   <div id="historyList" class="card"></div>
 </section>
 
 <section id="settings" class="page"><div class="section-title">Business settings</div><div class="card"><div class="field"><label>Business name</label><input id="bizName" value="MJÖLNIR"></div><div class="field"><label>Phone number</label><input id="bizPhone" placeholder="Add business phone"></div><div class="field"><label>Address</label><textarea id="bizAddress" rows="2" placeholder="Add business address"></textarea></div><div class="field"><label>Invoice footer / tagline</label><input id="bizTag" value="Feel the Taste"></div><button class="primary" onclick="saveSettings()">Save business details</button></div><div class="section-title">Add new product</div><div class="card"><div class="field"><label>Product name</label><input id="newProductName" maxlength="60" placeholder="e.g. Spicy Mixture"></div><div class="two"><div class="field"><label>Packet size</label><input id="newProductPack" maxlength="20" placeholder="e.g. 150g"></div><div class="field"><label>Opening stock (packets)</label><input id="newProductStock" type="number" min="0" step="1" value="0"></div></div><div class="two"><div class="field"><label>MRP (₹)</label><input id="newProductMrp" type="number" min="0" step="0.01" placeholder="0"></div><div class="field"><label>Wholesale rate (₹)</label><input id="newProductWholesale" type="number" min="0" step="0.01" placeholder="0"></div></div><button class="primary" onclick="addProduct()">＋ Add product</button><div class="muted" style="margin-top:8px">New products will automatically appear in Stock, Vehicle and Billing.</div></div><div class="section-title">Products &amp; prices</div><div id="productSettings"></div><div class="note">Edit MRP and wholesale rates here. Existing products and sales are kept when you add a new product.</div><div class="section-title">Data backup</div><div class="card"><p class="muted">Your data is saved on this device only. Export a backup regularly, especially before changing phones or clearing browser data.</p><div class="actions"><button class="secondary" onclick="backup()">Export backup</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restoreBackup(event)"></div><button class="danger" style="width:100%;margin-top:12px" onclick="resetData()">Reset all app data</button></div></section>
 </main>
-<nav class="tabs no-print"><button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button><button data-page="stock" onclick="go('stock')"><span>▣</span>Stock</button><button data-page="vehicle" onclick="go('vehicle')"><span>🚚</span>Vehicle</button><button data-page="billing" onclick="go('billing')"><span>▤</span>Billing</button><button data-page="ledger" onclick="go('ledger')"><span>📒</span>Ledger</button><button data-page="history" onclick="go('history')"><span>◷</span>History</button><button data-page="settings" onclick="go('settings')"><span>⚙</span>More</button></nav>
+<nav class="tabs no-print"><button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button><button data-page="stock" onclick="go('stock')"><span>▣</span>Stock</button><button data-page="vehicle" onclick="go('vehicle')"><span>🚚</span>Vehicle</button><button data-page="customers" onclick="go('customers')"><span>👤</span>Cust</button><button data-page="billing" onclick="go('billing')"><span>▤</span>Billing</button><button data-page="ledger" onclick="go('ledger')"><span>📒</span>Ledger</button><button data-page="history" onclick="go('history')"><span>◷</span>History</button><button data-page="settings" onclick="go('settings')"><span>⚙</span>More</button></nav>
 <script>
 const KEY='mjolnir_manager_v1';
-const defaults={products:[{id:'p1',name:'Pakkavada',pack:'150g',mrp:60,wholesale:60,warehouse:0,van:0},{id:'p2',name:'Banana Chips',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0},{id:'p3',name:'Tapioca Chips',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0},{id:'p4',name:'Tapioca Stick',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0}],bills:[],settings:{name:'MJÖLNIR',phone:'',address:'',tag:'Feel the Taste'},movements:[]};
-let db=loadDB(),billDraft={};
+const defaults={products:[{id:'p1',name:'Pakkavada',pack:'150g',mrp:60,wholesale:60,warehouse:0,van:0},{id:'p2',name:'Banana Chips',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0},{id:'p3',name:'Tapioca Chips',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0},{id:'p4',name:'Tapioca Stick',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0}],bills:[],customers:[],customerSeq:1,settings:{name:'MJÖLNIR',phone:'',address:'',tag:'Feel the Taste'},movements:[]};
+let db=loadDB(),billDraft={},editingCustKey=null;
 const todayISO=()=>new Date().toISOString().slice(0,10);
 if(billPayDate)billPayDate.value=todayISO();
 if(ledPayDate)ledPayDate.value=todayISO();
+
+function formatCustCode(num){
+  return 'CUST-'+String(Math.max(1,Number(num||1))).padStart(4,'0');
+}
+
+function nextCustomerId(){
+  db.customerSeq=Math.max(1,Number(db.customerSeq||1));
+  const used=new Set((db.customers||[]).map(c=>String(c.custId||'').trim().toUpperCase()));
+  let candidate=formatCustCode(db.customerSeq);
+  while(used.has(candidate)){
+    db.customerSeq++;
+    candidate=formatCustCode(db.customerSeq);
+  }
+  return candidate;
+}
+
+function syncCustomerDirectoryFromBills(){
+  db.customers=Array.isArray(db.customers)?db.customers:[];
+  db.customerSeq=Number(db.customerSeq||1);
+  const byName=new Map();
+  db.customers.forEach(c=>{
+    const k=(c.name||'').trim().toLowerCase();
+    if(k)byName.set(k,c);
+  });
+  (db.bills||[]).forEach(b=>{
+    const name=(b.customer||'').trim();
+    if(!name)return;
+    const k=name.toLowerCase();
+    if(!byName.has(k)){
+      const cid=b.custId||nextCustomerId();
+      db.customerSeq++;
+      const rec={
+        custId:cid,
+        name,
+        phone:b.phone||'',
+        address:b.address||'',
+        location:b.location||'',
+        gst:b.gst||'',
+        pan:b.pan||'',
+        otherDetails:b.otherDetails||'',
+        furtherDetails:b.furtherDetails||''
+      };
+      db.customers.push(rec);
+      byName.set(k,rec);
+    }else{
+      const rec=byName.get(k);
+      if(!rec.custId)rec.custId=b.custId||nextCustomerId();
+      if(b.phone&&!rec.phone)rec.phone=b.phone;
+      if(b.address&&!rec.address)rec.address=b.address;
+      if(b.location&&!rec.location)rec.location=b.location;
+      if(b.gst&&!rec.gst)rec.gst=b.gst;
+      if(b.pan&&!rec.pan)rec.pan=b.pan;
+      if(b.otherDetails&&!rec.otherDetails)rec.otherDetails=b.otherDetails;
+      if(b.furtherDetails&&!rec.furtherDetails)rec.furtherDetails=b.furtherDetails;
+    }
+  });
+}
 
 function migrateBills(){
   db.bills=(db.bills||[]).map(b=>{
@@ -139,6 +244,7 @@ function migrateBills(){
     const status=due<=0.005?'Paid':paid<=0.005?'Pending':'Partial';
     return {...b,total,paid,due,status,payments};
   });
+  syncCustomerDirectoryFromBills();
 }
 
 function loadDB(){try{let x=JSON.parse(localStorage.getItem(KEY));return x&&x.products?x:structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
@@ -154,20 +260,182 @@ function go(id){
   window.scrollTo(0,0);
 }
 function options(id){let el=document.getElementById(id);if(!el)return;let old=el.value;let active=db.products.filter(p=>p.active!==false);el.innerHTML=active.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.pack})</option>`).join('');if(active.some(p=>p.id===old))el.value=old}
-function renderAll(){['stockProduct','loadProduct'].forEach(options);renderDash();renderWarehouse();renderVehicle();renderBillTable();renderLedger();renderHistory();renderSettings();}
+function renderAll(){['stockProduct','loadProduct'].forEach(options);refreshCustIdPreview();renderCustomerDirectory();renderDash();renderWarehouse();renderVehicle();renderBillTable();renderLedger();renderHistory();renderSettings();}
+
+function refreshCustIdPreview(){
+  const prevEl=document.getElementById('custIdPreview');
+  const inpEl=document.getElementById('custIdInput');
+  if(!prevEl||!inpEl)return;
+  if(!editingCustKey&&!inpEl.value.trim()){
+    inpEl.value=nextCustomerId();
+  }
+  prevEl.textContent=inpEl.value.trim()||nextCustomerId();
+}
+
+function clearCustomerForm(){
+  editingCustKey=null;
+  cFormName.value='';
+  cFormPhone.value='';
+  cFormLocation.value='';
+  cFormAddress.value='';
+  cFormGst.value='';
+  cFormPan.value='';
+  cFormOther.value='';
+  cFormFurther.value='';
+  custIdInput.value=nextCustomerId();
+  custIdPreview.textContent=custIdInput.value;
+}
+
+function editCustomerById(custId){
+  const rec=(db.customers||[]).find(c=>c.custId===custId);
+  if(!rec)return;
+  editingCustKey=rec.custId;
+  custIdInput.value=rec.custId||'';
+  custIdPreview.textContent=rec.custId||'';
+  cFormName.value=rec.name||'';
+  cFormPhone.value=rec.phone||'';
+  cFormLocation.value=rec.location||'';
+  cFormAddress.value=rec.address||'';
+  cFormGst.value=rec.gst||'';
+  cFormPan.value=rec.pan||'';
+  cFormOther.value=rec.otherDetails||'';
+  cFormFurther.value=rec.furtherDetails||'';
+  go('customers');
+  cFormName.focus();
+}
+
+function saveCustomerRecord(){
+  const name=cFormName.value.trim();
+  if(!name)return alert('Enter customer name.');
+  let cid=custIdInput.value.trim().toUpperCase()||nextCustomerId();
+  const duplicateId=(db.customers||[]).find(c=>String(c.custId||'').toUpperCase()===cid&&c.custId!==editingCustKey);
+  if(duplicateId)return alert('This Customer ID already exists. Enter another ID.');
+
+  const phone=cFormPhone.value.trim();
+  const location=cFormLocation.value.trim();
+  const address=cFormAddress.value.trim();
+  const gst=cFormGst.value.trim().toUpperCase();
+  const pan=cFormPan.value.trim().toUpperCase();
+  const otherDetails=cFormOther.value.trim();
+  const furtherDetails=cFormFurther.value.trim();
+
+  let idx=-1;
+  if(editingCustKey){
+    idx=(db.customers||[]).findIndex(c=>c.custId===editingCustKey);
+  }
+  if(idx===-1){
+    idx=(db.customers||[]).findIndex(c=>String(c.name||'').trim().toLowerCase()===name.toLowerCase());
+  }
+
+  const record={
+    custId:cid,
+    name,
+    phone,
+    location,
+    address,
+    gst,
+    pan,
+    otherDetails,
+    furtherDetails
+  };
+
+  if(idx>=0){
+    db.customers[idx]=record;
+  }else{
+    db.customers.push(record);
+    if(cid===formatCustCode(db.customerSeq))db.customerSeq++;
+  }
+
+  // Sync details onto existing bills for this customer name
+  (db.bills||[]).forEach(b=>{
+    if(String(b.customer||'').trim().toLowerCase()===name.toLowerCase()){
+      b.custId=cid;
+      if(phone)b.phone=phone;
+      if(address)b.address=address;
+      if(location)b.location=location;
+      if(gst)b.gst=gst;
+      if(pan)b.pan=pan;
+      if(otherDetails)b.otherDetails=otherDetails;
+      if(furtherDetails)b.furtherDetails=furtherDetails;
+    }
+  });
+
+  clearCustomerForm();
+  persist();
+  alert('Customer saved ('+cid+').');
+}
 
 function getCustomers(){
-  const map=new Map();
-  db.bills.forEach(b=>{
+  syncCustomerDirectoryFromBills();
+  const billMap=new Map();
+  (db.bills||[]).forEach(b=>{
     const key=(b.customer||'').trim().toLowerCase();
     if(!key)return;
-    if(!map.has(key))map.set(key,{name:b.customer.trim(),phone:b.phone||'',bills:[],due:0});
-    const entry=map.get(key);
-    if(b.phone&&!entry.phone)entry.phone=b.phone;
-    entry.bills.push(b);
-    entry.due+=Number(b.due||0);
+    if(!billMap.has(key))billMap.set(key,{bills:[],billed:0,paid:0,due:0});
+    const st=billMap.get(key);
+    st.bills.push(b);
+    st.billed+=Number(b.total||0);
+    st.paid+=Number(b.paid||0);
+    st.due+=Number(b.due||0);
   });
-  return Array.from(map.values()).sort((a,b)=>a.name.localeCompare(b.name));
+  return (db.customers||[]).map(c=>{
+    const key=(c.name||'').trim().toLowerCase();
+    const st=billMap.get(key)||{bills:[],billed:0,paid:0,due:0};
+    return {...c,bills:st.bills,billed:st.billed,paid:st.paid,due:st.due};
+  }).sort((a,b)=>String(a.custId||'').localeCompare(String(b.custId||'')));
+}
+
+function renderCustomerDirectory(){
+  const listEl=document.getElementById('customerDirList');
+  if(!listEl)return;
+  const q=(document.getElementById('custDirSearch')?.value||'').trim().toLowerCase();
+  const custs=getCustomers().filter(c=>{
+    if(!q)return true;
+    return [c.custId,c.name,c.phone,c.location,c.address,c.gst,c.pan,c.otherDetails,c.furtherDetails]
+      .some(v=>String(v||'').toLowerCase().includes(q));
+  });
+  if(!custs.length){
+    listEl.innerHTML='<div class="empty">No matching customers found.</div>';
+    return;
+  }
+  listEl.innerHTML=custs.map(c=>`
+    <div class="item">
+      <div class="row">
+        <div><span class="id-chip">${esc(c.custId||'-')}</span> <b style="margin-left:6px">${esc(c.name)}</b></div>
+        <span class="pill">Due ${money(c.due)}</span>
+      </div>
+      <div class="muted" style="margin-top:6px">
+        ${c.phone?`📞 ${esc(c.phone)} · `:''}${c.location?`📍 ${esc(c.location)}`:''}
+      </div>
+      ${c.address?`<div class="muted">🏠 ${esc(c.address)}</div>`:''}
+      ${(c.gst||c.pan)?`<div class="muted">${c.gst?`GST: <b>${esc(c.gst)}</b> `:''}${c.pan?`PAN: <b>${esc(c.pan)}</b>`:''}</div>`:''}
+      ${c.otherDetails?`<div class="muted">Other: ${esc(c.otherDetails)}</div>`:''}
+      ${c.furtherDetails?`<div class="muted">Further: ${esc(c.furtherDetails)}</div>`:''}
+      <div class="actions">
+        <button class="secondary smallbtn" onclick="editCustomerById('${esc(c.custId)}')">Edit details</button>
+        <button class="secondary smallbtn" onclick="startBillForCustomer('${esc(c.custId)}')">Create bill</button>
+        <button class="secondary smallbtn" onclick="selectLedgerCustomer('${esc(c.name)}');go('ledger')">View ledger</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function startBillForCustomer(custId){
+  const rec=(db.customers||[]).find(c=>c.custId===custId);
+  if(!rec)return;
+  applyCustomerToBilling(rec);
+  go('billing');
+}
+
+function applyCustomerToBilling(rec){
+  custName.value=rec.name||'';
+  billCustId.value=rec.custId||'';
+  custPhone.value=rec.phone||'';
+  billCustLocation.value=rec.location||'';
+  billCustAddress.value=rec.address||'';
+  billCustGst.value=rec.gst||'';
+  billCustPan.value=rec.pan||'';
+  billCustOther.value=[rec.otherDetails,rec.furtherDetails].filter(Boolean).join(' · ');
 }
 
 function hideSearchDropdowns(){
@@ -183,15 +451,15 @@ function onBillCustSearch(){
   const box=document.getElementById('billCustResults');
   if(!inp||!box)return;
   const q=inp.value.trim().toLowerCase();
-  const custs=getCustomers().filter(c=>!q||c.name.toLowerCase().includes(q)||(c.phone&&c.phone.toLowerCase().includes(q)));
+  const custs=getCustomers().filter(c=>!q||[c.custId,c.name,c.phone,c.location,c.gst,c.pan].some(v=>String(v||'').toLowerCase().includes(q)));
   if(!custs.length){box.classList.add('hidden');return;}
-  box.innerHTML=custs.slice(0,25).map(c=>`<div class="search-item" onclick="selectBillCustomer('${esc(c.name)}','${esc(c.phone)}')"><div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'No phone')}</div></div><span class="pill">Due ${money(c.due)}</span></div>`).join('');
+  box.innerHTML=custs.slice(0,25).map(c=>`<div class="search-item" onclick="pickBillCustomer('${esc(c.custId)}')"><div><span class="id-chip">${esc(c.custId||'')}</span> <b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'No phone')}${c.location?' · '+esc(c.location):''}</div></div><span class="pill">Due ${money(c.due)}</span></div>`).join('');
   box.classList.remove('hidden');
 }
 
-function selectBillCustomer(name,phone){
-  document.getElementById('custName').value=name;
-  if(phone)document.getElementById('custPhone').value=phone;
+function pickBillCustomer(custId){
+  const rec=(db.customers||[]).find(c=>c.custId===custId);
+  if(rec)applyCustomerToBilling(rec);
   hideSearchDropdowns();
 }
 
@@ -200,13 +468,13 @@ function onLedgerCustSearch(){
   const box=document.getElementById('ledgerCustResults');
   if(!inp||!box)return;
   const q=inp.value.trim().toLowerCase();
-  const custs=getCustomers().filter(c=>!q||c.name.toLowerCase().includes(q)||(c.phone&&c.phone.toLowerCase().includes(q)));
+  const custs=getCustomers().filter(c=>!q||[c.custId,c.name,c.phone,c.location,c.gst,c.pan].some(v=>String(v||'').toLowerCase().includes(q)));
   if(!custs.length){
     box.innerHTML='<div class="search-item"><span class="muted">No matching customer</span></div>';
     box.classList.remove('hidden');
     return;
   }
-  box.innerHTML=custs.slice(0,30).map(c=>`<div class="search-item" onclick="selectLedgerCustomer('${esc(c.name)}')"><div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'No phone')}</div></div><span class="pill">Due ${money(c.due)}</span></div>`).join('');
+  box.innerHTML=custs.slice(0,30).map(c=>`<div class="search-item" onclick="selectLedgerCustomer('${esc(c.name)}')"><div><span class="id-chip">${esc(c.custId||'')}</span> <b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'No phone')}${c.location?' · '+esc(c.location):''}</div></div><span class="pill">Due ${money(c.due)}</span></div>`).join('');
   box.classList.remove('hidden');
 }
 
@@ -335,13 +603,53 @@ function saveBill(){
   }
   if(!items.length)return alert('Enter quantity for at least one product.');
 
+  // Upsert customer in directory and assign Customer ID if new
+  const phone=custPhone.value.trim();
+  const location=billCustLocation.value.trim();
+  const address=billCustAddress.value.trim();
+  const gst=billCustGst.value.trim().toUpperCase();
+  const pan=billCustPan.value.trim().toUpperCase();
+  const otherDetails=billCustOther.value.trim();
+
+  let existing=(db.customers||[]).find(c=>String(c.name||'').trim().toLowerCase()===name.toLowerCase());
+  let custId=billCustId.value.trim().toUpperCase()||(existing&&existing.custId)||nextCustomerId();
+  if(!existing){
+    existing={custId,name,phone,location,address,gst,pan,otherDetails,furtherDetails:''};
+    db.customers.push(existing);
+    if(custId===formatCustCode(db.customerSeq))db.customerSeq++;
+  }else{
+    if(!existing.custId)existing.custId=custId;
+    if(phone)existing.phone=phone;
+    if(location)existing.location=location;
+    if(address)existing.address=address;
+    if(gst)existing.gst=gst;
+    if(pan)existing.pan=pan;
+    if(otherDetails)existing.otherDetails=otherDetails;
+  }
+  billCustId.value=existing.custId;
+
   let total=items.reduce((a,x)=>a+x.qty*x.rate,0),status=paymentStatus.value;
   let paid=status==='Paid'?total:status==='Pending'?0:Number(paidAmount.value||0);
   if(paid<0||paid>total)return alert('Amount received must be between ₹0 and bill total.');
   const pDate=billPayDate.value||todayISO();
   const pMode=billPayMode.value||'Cash';
   const payments=paid>0?[{id:'pay_'+Date.now(),date:pDate,amount:paid,mode:pMode}]:[];
-  let bill={id:'MJ'+Date.now().toString().slice(-8),date:new Date().toISOString(),customer:name,phone:custPhone.value.trim(),items,total,paid,due:total-paid,status:paid===total?'Paid':paid===0?'Pending':'Partial',payments};
+  let bill={
+    id:'MJ'+Date.now().toString().slice(-8),
+    date:new Date().toISOString(),
+    custId:existing.custId,
+    customer:name,
+    phone:existing.phone,
+    location:existing.location,
+    address:existing.address,
+    gst:existing.gst,
+    pan:existing.pan,
+    otherDetails:existing.otherDetails,
+    furtherDetails:existing.furtherDetails||'',
+    items,total,paid,due:total-paid,
+    status:paid===total?'Paid':paid===0?'Pending':'Partial',
+    payments
+  };
   items.forEach(x=>{db.products.find(p=>p.id===x.pid).van-=x.qty});
   db.bills.unshift(bill);
   db.movements.push({type:'Sale',product:items.map(x=>x.name).join(', '),qty:items.reduce((a,x)=>a+x.qty,0),date:bill.date});
@@ -349,30 +657,46 @@ function saveBill(){
   paidAmount.value='0';
   showInvoice(bill);
   persist();
-  alert('Bill saved. Use “Print / Save PDF” on the invoice.');
+  alert('Bill saved ('+existing.custId+'). Use “Print / Save PDF” on the invoice.');
 }
 
 function renderLedger(){
   const sel=document.getElementById('ledgerCustomer');
+  const box=document.getElementById('ledgerCustDetails');
   if(!sel)return;
   const custs=getCustomers();
   const prev=sel.value;
   if(!custs.length){
     sel.innerHTML='<option value="">No customers yet</option>';
+    if(box)box.innerHTML='<span class="muted">Add a customer or create a bill to see full details.</span>';
     ledTotalBilled.textContent=money(0);ledTotalPaid.textContent=money(0);ledTotalDue.textContent=money(0);ledPhone.textContent='-';
-    ledgerHistory.innerHTML='<div class="empty">Create a bill to see customer ledger.</div>';
+    ledgerHistory.innerHTML='<div class="empty">No ledger entries yet.</div>';
     return;
   }
-  sel.innerHTML=custs.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}${c.phone?' ('+esc(c.phone)+')':''}</option>`).join('');
+  sel.innerHTML=custs.map(c=>`<option value="${esc(c.name)}">${esc(c.custId||'')} · ${esc(c.name)}${c.phone?' ('+esc(c.phone)+')':''}</option>`).join('');
   if(custs.some(c=>c.name===prev))sel.value=prev;
   const cur=custs.find(c=>c.name===sel.value)||custs[0];
-  const totalBilled=cur.bills.reduce((s,b)=>s+Number(b.total||0),0);
-  const totalPaid=cur.bills.reduce((s,b)=>s+Number(b.paid||0),0);
-  const totalDue=cur.bills.reduce((s,b)=>s+Number(b.due||0),0);
-  ledTotalBilled.textContent=money(totalBilled);
-  ledTotalPaid.textContent=money(totalPaid);
-  ledTotalDue.textContent=money(totalDue);
+  ledTotalBilled.textContent=money(cur.billed);
+  ledTotalPaid.textContent=money(cur.paid);
+  ledTotalDue.textContent=money(cur.due);
   ledPhone.textContent=cur.phone||'-';
+
+  if(box){
+    box.innerHTML=`
+      <div class="row"><b><span class="id-chip">${esc(cur.custId||'-')}</span> ${esc(cur.name)}</b><button type="button" class="secondary smallbtn" onclick="editCustomerById('${esc(cur.custId)}')">Edit</button></div>
+      <div class="muted" style="margin-top:6px">
+        ${cur.location?`Location: <b>${esc(cur.location)}</b> · `:''}${cur.address?`Address: <b>${esc(cur.address)}</b>`:''}
+      </div>
+      ${(cur.gst||cur.pan)?`<div class="muted" style="margin-top:4px">${cur.gst?`GST: <b>${esc(cur.gst)}</b> · `:''}${cur.pan?`PAN: <b>${esc(cur.pan)}</b>`:''}</div>`:''}
+      ${cur.otherDetails?`<div class="muted" style="margin-top:4px">Other: ${esc(cur.otherDetails)}</div>`:''}
+      ${cur.furtherDetails?`<div class="muted" style="margin-top:4px">Further: ${esc(cur.furtherDetails)}</div>`:''}
+    `;
+  }
+
+  if(!cur.bills.length){
+    ledgerHistory.innerHTML='<div class="empty">No bills for this customer yet.</div>';
+    return;
+  }
 
   ledgerHistory.innerHTML=cur.bills.map(b=>{
     const payRows=(b.payments||[]).length
@@ -409,20 +733,25 @@ function recordLedgerPayment(){
   alert('Payment recorded ('+money(amt)+' via '+mode+').');
 }
 
-function invoiceHTML(b){let s=db.settings;const payLines=(b.payments||[]).map(p=>`${esc(p.date)} · ${esc(p.mode)}: ${money(p.amount)}`).join('<br>');return `<div class="invoice-preview"><div class="row"><div><h2>${esc(s.name||'MJÖLNIR')}</h2><div style="font-size:11px">${esc(s.address||'Business address not added')}</div><div style="font-size:11px">${s.phone?'Phone: '+esc(s.phone):'Phone: Not added'}</div></div><div style="text-align:right;font-size:11px"><b>TAX INVOICE / SALES BILL</b><br>Invoice: ${esc(b.id)}<br>Date: ${new Date(b.date).toLocaleString()}</div></div><hr style="border:0;border-top:1px solid #ccc;margin:14px 0"><b>Bill To</b><div>${esc(b.customer)}</div><div style="font-size:11px">${esc(b.phone||'')}</div><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${b.items.map(x=>`<tr><td>${esc(x.name)} (${x.pack})</td><td>${x.qty}</td><td>${money(x.rate)}</td><td>${money(x.qty*x.rate)}</td></tr>`).join('')}</tbody></table><div class="total">Total: ${money(b.total)}</div><div style="text-align:right;font-size:12px;margin-top:5px">Paid: ${money(b.paid)}<br>Balance due: ${money(b.due)}<br><b>Status: ${esc(b.status)}</b>${payLines?'<br><br><span style="font-size:11px">'+payLines+'</span>':''}</div><div style="margin-top:25px;text-align:center;font-size:12px">${esc(s.tag||'Thank you!')}<br>Thank you for your business.</div></div>`}
+function invoiceHTML(b){
+  let s=db.settings;
+  const payLines=(b.payments||[]).map(p=>`${esc(p.date)} · ${esc(p.mode)}: ${money(p.amount)}`).join('<br>');
+  return `<div class="invoice-preview"><div class="row"><div><h2>${esc(s.name||'MJÖLNIR')}</h2><div style="font-size:11px">${esc(s.address||'Business address not added')}</div><div style="font-size:11px">${s.phone?'Phone: '+esc(s.phone):'Phone: Not added'}</div></div><div style="text-align:right;font-size:11px"><b>TAX INVOICE / SALES BILL</b><br>Invoice: ${esc(b.id)}<br>Date: ${new Date(b.date).toLocaleString()}</div></div><hr style="border:0;border-top:1px solid #ccc;margin:14px 0"><b>Bill To</b><div>${b.custId?`<b>[${esc(b.custId)}]</b> `:''}${esc(b.customer)}</div><div style="font-size:11px">${[b.phone,b.location,b.address].filter(Boolean).map(esc).join(' · ')}</div>${(b.gst||b.pan)?`<div style="font-size:11px">${[b.gst?'GST: '+esc(b.gst):'',b.pan?'PAN: '+esc(b.pan):''].filter(Boolean).join(' · ')}</div>`:''}<table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${b.items.map(x=>`<tr><td>${esc(x.name)} (${x.pack})</td><td>${x.qty}</td><td>${money(x.rate)}</td><td>${money(x.qty*x.rate)}</td></tr>`).join('')}</tbody></table><div class="total">Total: ${money(b.total)}</div><div style="text-align:right;font-size:12px;margin-top:5px">Paid: ${money(b.paid)}<br>Balance due: ${money(b.due)}<br><b>Status: ${esc(b.status)}</b>${payLines?'<br><br><span style="font-size:11px">'+payLines+'</span>':''}</div><div style="margin-top:25px;text-align:center;font-size:12px">${esc(s.tag||'Thank you!')}<br>Thank you for your business.</div></div>`;
+}
 function viewSavedBill(id){let b=db.bills.find(x=>x.id===id);if(!b)return alert('Saved bill not found.');go('billing');showInvoice(b)}
 function showInvoice(b){invoicePrint.classList.remove('hidden');invoicePrint.innerHTML=invoiceHTML(b)+`<div class="no-print actions"><button class="primary" onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="shareBill('${b.id}')">Share bill</button><button class="secondary" onclick="invoicePrint.classList.add('hidden')">Close</button></div>`;invoicePrint.scrollIntoView({behavior:'smooth'})}
 async function shareBill(id){let b=db.bills.find(x=>x.id===id);if(!b)return;let textMsg=`${db.settings.name}
 Invoice: ${b.id}
-Customer: ${b.customer}
+${b.custId?'ID: '+b.custId+'
+':''}Customer: ${b.customer}
 Total: ${money(b.total)}
 Paid: ${money(b.paid)}
 Balance: ${money(b.due)}
 Thank you!`;if(navigator.share){try{await navigator.share({title:'MJÖLNIR Invoice '+b.id,text:textMsg})}catch(e){}}else{try{await navigator.clipboard.writeText(textMsg);alert('Bill summary copied. You can paste it into WhatsApp.')}catch(e){alert(textMsg)}}}
 function renderHistory(){
   const q=(document.getElementById('historySearch')?.value||'').trim().toLowerCase();
-  const list=db.bills.filter(b=>!q||(b.customer||'').toLowerCase().includes(q)||(b.phone||'').toLowerCase().includes(q)||(b.id||'').toLowerCase().includes(q));
-  historyList.innerHTML=list.length?list.map(b=>{const lastPay=(b.payments&&b.payments.length)?` · Last: ${b.payments[b.payments.length-1].mode} (${b.payments[b.payments.length-1].date})`:'';return `<div class="item"><div class="row"><b>${esc(b.customer)}</b><span class="pill">${b.status}</span></div><div class="muted">${esc(b.id)} · ${new Date(b.date).toLocaleString()}${esc(lastPay)}</div><div class="row" style="margin-top:7px"><b>${money(b.total)}</b><span class="muted">Due ${money(b.due)}</span></div><div class="actions"><button class="secondary smallbtn" onclick="viewSavedBill('${b.id}')">View / PDF</button></div></div>`}).join(''):'<div class="empty">No matching bills.</div>';
+  const list=db.bills.filter(b=>!q||[b.custId,b.customer,b.phone,b.id].some(v=>String(v||'').toLowerCase().includes(q)));
+  historyList.innerHTML=list.length?list.map(b=>{const lastPay=(b.payments&&b.payments.length)?` · Last: ${b.payments[b.payments.length-1].mode} (${b.payments[b.payments.length-1].date})`:'';return `<div class="item"><div class="row"><b>${b.custId?`<span class="id-chip">${esc(b.custId)}</span> `:''}${esc(b.customer)}</b><span class="pill">${b.status}</span></div><div class="muted">${esc(b.id)} · ${new Date(b.date).toLocaleString()}${esc(lastPay)}</div><div class="row" style="margin-top:7px"><b>${money(b.total)}</b><span class="muted">Due ${money(b.due)}</span></div><div class="actions"><button class="secondary smallbtn" onclick="viewSavedBill('${b.id}')">View / PDF</button></div></div>`}).join(''):'<div class="empty">No matching bills.</div>';
 }
 function renderSettings(){bizName.value=db.settings.name;bizPhone.value=db.settings.phone;bizAddress.value=db.settings.address;bizTag.value=db.settings.tag;productSettings.innerHTML=db.products.map(p=>`<div class="card"><div class="row"><b>${esc(p.name)} · ${p.pack}</b><span class="pill">${p.active===false?'Inactive':'Active'}</span></div><div class="two"><div class="field"><label>MRP (₹)</label><input type="number" min="0" step="0.01" id="mrp_${p.id}" value="${p.mrp}"></div><div class="field"><label>Wholesale (₹)</label><input type="number" min="0" step="0.01" id="wh_${p.id}" value="${p.wholesale}"></div></div><div class="actions"><button class="secondary smallbtn" onclick="savePrice('${p.id}')">Save prices</button><button class="${p.active===false?'secondary':'danger'} smallbtn" onclick="toggleProduct('${p.id}')">${p.active===false?'Activate':'Deactivate'}</button></div>${p.active===false?'<div class="muted">Inactive products are hidden from new stock, vehicle and billing selections. Old bills and stock records are kept.</div>':''}</div>`).join('')}
 
@@ -432,6 +761,6 @@ function saveSettings(){db.settings={name:bizName.value.trim()||'MJÖLNIR',phone
 function savePrice(id){let p=db.products.find(x=>x.id===id),m=Number(document.getElementById('mrp_'+id).value),w=Number(document.getElementById('wh_'+id).value);if(m<0||w<0||!Number.isFinite(m)||!Number.isFinite(w))return alert('Enter valid prices.');p.mrp=m;p.wholesale=w;persist();alert('Prices updated.')}
 function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mjolnir-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
 function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.products||!x.bills)throw Error();db=x;migrateBills();persist();alert('Backup restored.')}catch(err){alert('This backup file is not valid.')}};r.readAsText(f);e.target.value=''}
-function resetData(){if(confirm('This permanently deletes all stock, bills and settings saved on this device. Continue?')&&confirm('Are you absolutely sure?')){db=structuredClone(defaults);billDraft={};persist();alert('App data reset.')}}
+function resetData(){if(confirm('This permanently deletes all stock, bills and settings saved on this device. Continue?')&&confirm('Are you absolutely sure?')){db=structuredClone(defaults);billDraft={};editingCustKey=null;persist();alert('App data reset.')}}
 renderAll();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
