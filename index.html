@@ -6,7 +6,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>MJÖLNIR Business Manager</title>
 <style>
-:root{--bg:#10090c;--panel:#1b1015;--panel2:#24131a;--red:#c92742;--red2:#8f1830;--text:#fff4f5;--muted:#c5aeb4;--line:#49232e;--good:#75d6a0;--warn:#ffd078}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#1a0b11,#0c080a 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}header{padding:20px 17px 14px;background:linear-gradient(110deg,#350e1b,#16090d);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}header .brand{font-size:23px;font-weight:900;letter-spacing:1.5px}header small{color:#e5aab6;display:block;margin-top:2px}.wrap{max-width:760px;margin:auto;padding:15px}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#160b10;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.tabs button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px 2px;flex:1}.tabs button.active{color:#ff8296}.tabs span{display:block;font-size:19px;margin-bottom:2px}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(120deg,#571426,#241018);border:1px solid #793047;border-radius:18px;padding:18px;margin-bottom:14px}.hero h1{font-size:20px;margin:0 0 5px}.hero p{margin:0;color:#f0c4cd;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:11px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:5px}.section-title{font-size:17px;font-weight:800;margin:20px 0 10px}.muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:#e4b9c2;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #60303d;background:#10090c;color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:#ed526d}button.primary,button.secondary,button.danger{border:0;border-radius:11px;padding:12px 14px;font-weight:750;font-size:14px;cursor:pointer}button.primary{background:linear-gradient(120deg,#e33d59,#9e1c38);color:white;width:100%}button.secondary{background:#38202a;color:#ffe9ed;border:1px solid #683344}button.danger{background:#54202b;color:#ffdfe5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions>*{flex:1}.item{padding:12px 0;border-bottom:1px solid #39202a}.item:last-child{border:0}.price{font-weight:800;color:#ff9bab}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#3a2029;color:#ffc1cb}.empty{padding:25px;text-align:center;color:var(--muted)}.hidden{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.invoice-preview{background:white;color:#171217;border-radius:12px;padding:18px;margin-top:12px}.invoice-preview h2{color:#a51f3c;margin:0}.invoice-preview table{width:100%;border-collapse:collapse;font-size:12px;margin-top:15px}.invoice-preview th,.invoice-preview td{border-bottom:1px solid #ddd;padding:8px 4px;text-align:left}.invoice-preview th:last-child,.invoice-preview td:last-child{text-align:right}.invoice-preview .total{text-align:right;font-size:18px;font-weight:800;margin-top:14px}.note{background:#291923;border-left:3px solid var(--red);padding:10px;border-radius:7px;color:#e9cbd1;font-size:12px;margin:10px 0}.stockline{display:flex;justify-content:space-between;gap:8px;font-size:13px}.smallbtn{padding:7px 10px!important;font-size:12px!important}.ledger-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.ledger-table th,.ledger-table td{border-bottom:1px solid #39202a;padding:8px 4px;text-align:left}.ledger-table th:last-child,.ledger-table td:last-child{text-align:right}
+:root{--bg:#10090c;--panel:#1b1015;--panel2:#24131a;--red:#c92742;--red2:#8f1830;--text:#fff4f5;--muted:#c5aeb4;--line:#49232e;--good:#75d6a0;--warn:#ffd078}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#1a0b11,#0c080a 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}header{padding:20px 17px 14px;background:linear-gradient(110deg,#350e1b,#16090d);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}header .brand{font-size:23px;font-weight:900;letter-spacing:1.5px}header small{color:#e5aab6;display:block;margin-top:2px}.wrap{max-width:760px;margin:auto;padding:15px}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#160b10;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.tabs button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px 2px;flex:1}.tabs button.active{color:#ff8296}.tabs span{display:block;font-size:19px;margin-bottom:2px}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(120deg,#571426,#241018);border:1px solid #793047;border-radius:18px;padding:18px;margin-bottom:14px}.hero h1{font-size:20px;margin:0 0 5px}.hero p{margin:0;color:#f0c4cd;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:11px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:5px}.section-title{font-size:17px;font-weight:800;margin:20px 0 10px}.muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:#e4b9c2;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #60303d;background:#10090c;color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:#ed526d}button.primary,button.secondary,button.danger{border:0;border-radius:11px;padding:12px 14px;font-weight:750;font-size:14px;cursor:pointer}button.primary{background:linear-gradient(120deg,#e33d59,#9e1c38);color:white;width:100%}button.secondary{background:#38202a;color:#ffe9ed;border:1px solid #683344}button.danger{background:#54202b;color:#ffdfe5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions>*{flex:1}.item{padding:12px 0;border-bottom:1px solid #39202a}.item:last-child{border:0}.price{font-weight:800;color:#ff9bab}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#3a2029;color:#ffc1cb}.empty{padding:25px;text-align:center;color:var(--muted)}.hidden{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.invoice-preview{background:white;color:#171217;border-radius:12px;padding:18px;margin-top:12px}.invoice-preview h2{color:#a51f3c;margin:0}.invoice-preview table{width:100%;border-collapse:collapse;font-size:12px;margin-top:15px}.invoice-preview th,.invoice-preview td{border-bottom:1px solid #ddd;padding:8px 4px;text-align:left}.invoice-preview th:last-child,.invoice-preview td:last-child{text-align:right}.invoice-preview .total{text-align:right;font-size:18px;font-weight:800;margin-top:14px}.note{background:#291923;border-left:3px solid var(--red);padding:10px;border-radius:7px;color:#e9cbd1;font-size:12px;margin:10px 0}.stockline{display:flex;justify-content:space-between;gap:8px;font-size:13px}.smallbtn{padding:7px 10px!important;font-size:12px!important}.ledger-table,.bill-grid-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.ledger-table th,.ledger-table td,.bill-grid-table th,.bill-grid-table td{border-bottom:1px solid #39202a;padding:8px 4px;text-align:left}.ledger-table th:last-child,.ledger-table td:last-child,.bill-grid-table th:last-child,.bill-grid-table td:last-child{text-align:right}
+.bill-grid-table input{padding:8px 6px;font-size:14px;border-radius:8px;text-align:right}
+.bill-grid-table th{font-size:11px;color:#e4b9c2;font-weight:700}
+.search-wrap{position:relative}
+.search-results{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#24131a;border:1px solid #793047;border-radius:10px;max-height:210px;overflow-y:auto;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.search-item{padding:10px 12px;border-bottom:1px solid #39202a;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.search-item:last-child{border-bottom:0}
+.search-item:hover,.search-item:active{background:#38202a}
+.badge-avail{font-size:11px;padding:2px 7px;border-radius:12px;background:#24382c;color:#75d6a0;font-weight:700;display:inline-block;margin-top:2px}
+.badge-zero{font-size:11px;padding:2px 7px;border-radius:12px;background:#3d1f26;color:#ff8296;font-weight:700;display:inline-block;margin-top:2px}
+.bill-total-bar{display:flex;justify-content:space-between;align-items:center;background:#24131a;border:1px solid #683344;border-radius:12px;padding:12px 14px;margin:12px 0}
 @media(min-width:600px){.wrap{padding:22px}.tabs{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
 @media print{body{background:white;color:#111;padding:0}.no-print,header,.tabs{display:none!important}.wrap{padding:0;max-width:none}.page{display:none!important}#billing.page{display:block!important}#billing .section-title,#billing>.card{display:none!important}#invoicePrint{display:block!important}.invoice-preview{border-radius:0;margin:0;padding:8mm}.invoice-preview h2{color:#9d1834}}
 </style></head><body>
@@ -15,16 +25,97 @@
 <section id="home" class="page active"><div class="hero"><h1>Business at a glance</h1><p>Stock, van sales and customer billing — works offline on this phone.</p></div><div class="grid"><div class="stat"><small>Warehouse stock</small><strong id="dashWarehouse">0</strong><small>packets</small></div><div class="stat"><small>Vehicle stock</small><strong id="dashVan">0</strong><small>packets</small></div><div class="stat"><small>Today's sales</small><strong id="dashSales">₹0.00</strong></div><div class="stat"><small>Pending amount</small><strong id="dashPending">₹0.00</strong></div></div><div class="section-title">Quick actions</div><div class="grid"><button class="secondary" onclick="go('stock')">＋ Add stock</button><button class="secondary" onclick="go('vehicle')">🚚 Load vehicle</button><button class="secondary" onclick="go('billing')">＋ New bill</button><button class="secondary" onclick="go('ledger')">📒 Customer ledger</button></div><div class="section-title">Product stock</div><div class="card" id="dashProducts"></div></section>
 <section id="stock" class="page"><div class="section-title">Add stock to warehouse</div><div class="card"><div class="field"><label>Product</label><select id="stockProduct"></select></div><div class="field"><label>Quantity (packets)</label><input id="stockQty" type="number" min="1" step="1" placeholder="e.g. 100"></div><button class="primary" onclick="addStock()">Add to warehouse</button></div><div class="section-title">Current warehouse stock</div><div class="card" id="warehouseList"></div></section>
 <section id="vehicle" class="page"><div class="section-title">Vehicle stock loading</div><div class="card"><div class="field"><label>Product</label><select id="loadProduct"></select></div><div class="field"><label>Quantity to load (packets)</label><input id="loadQty" type="number" min="1" step="1" placeholder="e.g. 30"></div><button class="primary" onclick="loadVehicle()">Load into vehicle</button><div class="note">Loaded quantity is transferred from warehouse stock to vehicle stock.</div></div><div class="section-title">Current vehicle stock</div><div class="card" id="vehicleList"></div></section>
-<section id="billing" class="page"><div class="section-title">Create customer bill</div><div class="card"><div class="field"><label>Customer / Shop name</label><input id="custName" list="customerNames" placeholder="Customer name"><datalist id="customerNames"></datalist></div><div class="field"><label>Customer phone (optional)</label><input id="custPhone" inputmode="tel" placeholder="Phone number"></div><div class="field"><label>Price type</label><select id="priceType"><option value="wholesale">Wholesale rate</option><option value="mrp">MRP</option></select></div><div class="field"><label>Product</label><select id="billProduct"></select></div><div class="two"><div class="field"><label>Quantity (packets)</label><input id="billQty" type="number" min="1" step="1" value="1"></div><div class="field"><label>Rate per packet (₹)</label><input id="billRate" type="number" min="0" step="0.01"></div></div><button class="secondary" onclick="addBillItem()">＋ Add item to bill</button><div id="cartList" class="item"></div><div class="field"><label>Payment status</label><select id="paymentStatus"><option value="Paid">Paid</option><option value="Pending">Pending</option><option value="Partial">Partially paid</option></select></div><div id="payDetailsWrap" class="two"><div class="field"><label>Payment date</label><input id="billPayDate" type="date"></div><div class="field"><label>Payment mode</label><select id="billPayMode"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option></select></div></div><div id="paidWrap" class="field hidden"><label>Amount received now (₹)</label><input id="paidAmount" type="number" min="0" step="0.01" value="0"></div><button class="primary" onclick="saveBill()">Save bill &amp; create PDF</button><div class="note">Sales are deducted from vehicle stock when the bill is saved. Check the customer and quantities before saving.</div></div><div id="invoicePrint" class="hidden"></div></section>
-<section id="ledger" class="page"><div class="section-title">Customer Ledger</div><div class="card"><div class="field"><label>Select customer</label><select id="ledgerCustomer" onchange="renderLedger()"></select></div><div class="grid"><div class="stat"><small>ആകെ സാധനം വാങ്ങിയത്</small><strong id="ledTotalBilled">₹0.00</strong></div><div class="stat"><small>നൽകിയ പണം</small><strong id="ledTotalPaid">₹0.00</strong></div><div class="stat"><small>ബാക്കി തുക</small><strong id="ledTotalDue">₹0.00</strong></div><div class="stat"><small>Phone</small><strong id="ledPhone" style="font-size:16px">-</strong></div></div></div><div class="section-title">Add partial / full payment</div><div class="card"><div class="two"><div class="field"><label>Payment date</label><input id="ledPayDate" type="date"></div><div class="field"><label>Payment mode</label><select id="ledPayMode"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option></select></div></div><div class="field"><label>Amount received (₹)</label><input id="ledPayAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 2000"></div><button class="primary" onclick="recordLedgerPayment()">Record payment</button></div><div class="section-title">Bills &amp; payment history</div><div class="card" id="ledgerHistory"></div></section>
-<section id="history" class="page"><div class="section-title">Sales history</div><div id="historyList" class="card"></div></section>
+
+<section id="billing" class="page">
+  <div class="section-title">Create customer bill</div>
+  <div class="card">
+    <div class="field search-wrap">
+      <label>Search or enter Customer / Shop name</label>
+      <input id="custName" autocomplete="off" placeholder="Type name or phone to search customer..." oninput="onBillCustSearch()" onfocus="onBillCustSearch()">
+      <div id="billCustResults" class="search-results hidden"></div>
+    </div>
+    <div class="two">
+      <div class="field"><label>Customer phone (optional)</label><input id="custPhone" inputmode="tel" placeholder="Phone number"></div>
+      <div class="field"><label>Price type</label><select id="priceType"><option value="wholesale">Wholesale rate</option><option value="mrp">MRP</option></select></div>
+    </div>
+
+    <div class="row" style="margin-top:12px">
+      <strong style="font-size:14px">Items (Vehicle Available Stock)</strong>
+      <button type="button" class="secondary smallbtn" onclick="clearBillTable()">Clear qty</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="bill-grid-table">
+        <thead>
+          <tr>
+            <th style="min-width:130px">Item / Avail.</th>
+            <th style="width:78px;text-align:right">Rate (₹)</th>
+            <th style="width:74px;text-align:right">Qty</th>
+            <th style="width:82px;text-align:right">Total</th>
+          </tr>
+        </thead>
+        <tbody id="billItemsTable"></tbody>
+      </table>
+    </div>
+
+    <div class="bill-total-bar">
+      <div><small class="muted">Selected packets: <b id="billTotalPkts">0</b></small><div style="font-weight:800;font-size:15px">Grand Total</div></div>
+      <strong class="price" style="font-size:21px" id="billGrandTotal">₹0.00</strong>
+    </div>
+
+    <div class="field"><label>Payment status</label><select id="paymentStatus"><option value="Paid">Paid</option><option value="Pending">Pending</option><option value="Partial">Partially paid</option></select></div>
+    <div id="payDetailsWrap" class="two"><div class="field"><label>Payment date</label><input id="billPayDate" type="date"></div><div class="field"><label>Payment mode</label><select id="billPayMode"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option></select></div></div>
+    <div id="paidWrap" class="field hidden"><label>Amount received now (₹)</label><input id="paidAmount" type="number" min="0" step="0.01" value="0"></div>
+    <button class="primary" onclick="saveBill()">Save bill &amp; create PDF</button>
+    <div class="note">Sales are deducted from vehicle stock when the bill is saved. Enter quantity directly next to each item.</div>
+  </div>
+  <div id="invoicePrint" class="hidden"></div>
+</section>
+
+<section id="ledger" class="page">
+  <div class="section-title">Customer Ledger</div>
+  <div class="card">
+    <div class="field search-wrap">
+      <label>Search customer (Name or Phone)</label>
+      <input id="ledgerSearch" autocomplete="off" placeholder="Type customer name or phone..." oninput="onLedgerCustSearch()" onfocus="onLedgerCustSearch()">
+      <div id="ledgerCustResults" class="search-results hidden"></div>
+    </div>
+    <div class="field">
+      <label>Selected customer</label>
+      <select id="ledgerCustomer" onchange="onLedgerSelectChange()"></select>
+    </div>
+    <div class="grid">
+      <div class="stat"><small>ആകെ സാധനം വാങ്ങിയത്</small><strong id="ledTotalBilled">₹0.00</strong></div>
+      <div class="stat"><small>നൽകിയ പണം</small><strong id="ledTotalPaid">₹0.00</strong></div>
+      <div class="stat"><small>ബാക്കി തുക</small><strong id="ledTotalDue">₹0.00</strong></div>
+      <div class="stat"><small>Phone</small><strong id="ledPhone" style="font-size:16px">-</strong></div>
+    </div>
+  </div>
+  <div class="section-title">Add partial / full payment</div>
+  <div class="card">
+    <div class="two">
+      <div class="field"><label>Payment date</label><input id="ledPayDate" type="date"></div>
+      <div class="field"><label>Payment mode</label><select id="ledPayMode"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option></select></div>
+    </div>
+    <div class="field"><label>Amount received (₹)</label><input id="ledPayAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 2000"></div>
+    <button class="primary" onclick="recordLedgerPayment()">Record payment</button>
+  </div>
+  <div class="section-title">Bills &amp; payment history</div>
+  <div class="card" id="ledgerHistory"></div>
+</section>
+
+<section id="history" class="page">
+  <div class="section-title">Sales history</div>
+  <div class="card" style="padding:10px 14px"><input id="historySearch" placeholder="Search bill by customer name, phone or invoice ID..." oninput="renderHistory()"></div>
+  <div id="historyList" class="card"></div>
+</section>
+
 <section id="settings" class="page"><div class="section-title">Business settings</div><div class="card"><div class="field"><label>Business name</label><input id="bizName" value="MJÖLNIR"></div><div class="field"><label>Phone number</label><input id="bizPhone" placeholder="Add business phone"></div><div class="field"><label>Address</label><textarea id="bizAddress" rows="2" placeholder="Add business address"></textarea></div><div class="field"><label>Invoice footer / tagline</label><input id="bizTag" value="Feel the Taste"></div><button class="primary" onclick="saveSettings()">Save business details</button></div><div class="section-title">Add new product</div><div class="card"><div class="field"><label>Product name</label><input id="newProductName" maxlength="60" placeholder="e.g. Spicy Mixture"></div><div class="two"><div class="field"><label>Packet size</label><input id="newProductPack" maxlength="20" placeholder="e.g. 150g"></div><div class="field"><label>Opening stock (packets)</label><input id="newProductStock" type="number" min="0" step="1" value="0"></div></div><div class="two"><div class="field"><label>MRP (₹)</label><input id="newProductMrp" type="number" min="0" step="0.01" placeholder="0"></div><div class="field"><label>Wholesale rate (₹)</label><input id="newProductWholesale" type="number" min="0" step="0.01" placeholder="0"></div></div><button class="primary" onclick="addProduct()">＋ Add product</button><div class="muted" style="margin-top:8px">New products will automatically appear in Stock, Vehicle and Billing.</div></div><div class="section-title">Products &amp; prices</div><div id="productSettings"></div><div class="note">Edit MRP and wholesale rates here. Existing products and sales are kept when you add a new product.</div><div class="section-title">Data backup</div><div class="card"><p class="muted">Your data is saved on this device only. Export a backup regularly, especially before changing phones or clearing browser data.</p><div class="actions"><button class="secondary" onclick="backup()">Export backup</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restoreBackup(event)"></div><button class="danger" style="width:100%;margin-top:12px" onclick="resetData()">Reset all app data</button></div></section>
 </main>
 <nav class="tabs no-print"><button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button><button data-page="stock" onclick="go('stock')"><span>▣</span>Stock</button><button data-page="vehicle" onclick="go('vehicle')"><span>🚚</span>Vehicle</button><button data-page="billing" onclick="go('billing')"><span>▤</span>Billing</button><button data-page="ledger" onclick="go('ledger')"><span>📒</span>Ledger</button><button data-page="history" onclick="go('history')"><span>◷</span>History</button><button data-page="settings" onclick="go('settings')"><span>⚙</span>More</button></nav>
 <script>
 const KEY='mjolnir_manager_v1';
 const defaults={products:[{id:'p1',name:'Pakkavada',pack:'150g',mrp:60,wholesale:60,warehouse:0,van:0},{id:'p2',name:'Banana Chips',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0},{id:'p3',name:'Tapioca Chips',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0},{id:'p4',name:'Tapioca Stick',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0}],bills:[],settings:{name:'MJÖLNIR',phone:'',address:'',tag:'Feel the Taste'},movements:[]};
-let db=loadDB(),cart=[];
+let db=loadDB(),billDraft={};
 const todayISO=()=>new Date().toISOString().slice(0,10);
 if(billPayDate)billPayDate.value=todayISO();
 if(ledPayDate)ledPayDate.value=todayISO();
@@ -55,26 +146,84 @@ migrateBills();
 function persist(){migrateBills();localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
 function money(n){return '₹'+Number(n||0).toFixed(2)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='billing')syncRate();renderAll();window.scrollTo(0,0)}
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  hideSearchDropdowns();
+  renderAll();
+  window.scrollTo(0,0);
+}
 function options(id){let el=document.getElementById(id);if(!el)return;let old=el.value;let active=db.products.filter(p=>p.active!==false);el.innerHTML=active.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.pack})</option>`).join('');if(active.some(p=>p.id===old))el.value=old}
-function renderAll(){['stockProduct','loadProduct','billProduct'].forEach(options);renderCustomerSuggestions();renderDash();renderWarehouse();renderVehicle();renderLedger();renderHistory();renderSettings();syncRate();}
+function renderAll(){['stockProduct','loadProduct'].forEach(options);renderDash();renderWarehouse();renderVehicle();renderBillTable();renderLedger();renderHistory();renderSettings();}
 
 function getCustomers(){
   const map=new Map();
   db.bills.forEach(b=>{
     const key=(b.customer||'').trim().toLowerCase();
     if(!key)return;
-    if(!map.has(key))map.set(key,{name:b.customer.trim(),phone:b.phone||'',bills:[]});
+    if(!map.has(key))map.set(key,{name:b.customer.trim(),phone:b.phone||'',bills:[],due:0});
     const entry=map.get(key);
     if(b.phone&&!entry.phone)entry.phone=b.phone;
     entry.bills.push(b);
+    entry.due+=Number(b.due||0);
   });
   return Array.from(map.values()).sort((a,b)=>a.name.localeCompare(b.name));
 }
 
-function renderCustomerSuggestions(){
-  const dl=document.getElementById('customerNames');
-  if(dl)dl.innerHTML=getCustomers().map(c=>`<option value="${esc(c.name)}"></option>`).join('');
+function hideSearchDropdowns(){
+  document.getElementById('billCustResults')?.classList.add('hidden');
+  document.getElementById('ledgerCustResults')?.classList.add('hidden');
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.search-wrap'))hideSearchDropdowns();
+});
+
+function onBillCustSearch(){
+  const inp=document.getElementById('custName');
+  const box=document.getElementById('billCustResults');
+  if(!inp||!box)return;
+  const q=inp.value.trim().toLowerCase();
+  const custs=getCustomers().filter(c=>!q||c.name.toLowerCase().includes(q)||(c.phone&&c.phone.toLowerCase().includes(q)));
+  if(!custs.length){box.classList.add('hidden');return;}
+  box.innerHTML=custs.slice(0,25).map(c=>`<div class="search-item" onclick="selectBillCustomer('${esc(c.name)}','${esc(c.phone)}')"><div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'No phone')}</div></div><span class="pill">Due ${money(c.due)}</span></div>`).join('');
+  box.classList.remove('hidden');
+}
+
+function selectBillCustomer(name,phone){
+  document.getElementById('custName').value=name;
+  if(phone)document.getElementById('custPhone').value=phone;
+  hideSearchDropdowns();
+}
+
+function onLedgerCustSearch(){
+  const inp=document.getElementById('ledgerSearch');
+  const box=document.getElementById('ledgerCustResults');
+  if(!inp||!box)return;
+  const q=inp.value.trim().toLowerCase();
+  const custs=getCustomers().filter(c=>!q||c.name.toLowerCase().includes(q)||(c.phone&&c.phone.toLowerCase().includes(q)));
+  if(!custs.length){
+    box.innerHTML='<div class="search-item"><span class="muted">No matching customer</span></div>';
+    box.classList.remove('hidden');
+    return;
+  }
+  box.innerHTML=custs.slice(0,30).map(c=>`<div class="search-item" onclick="selectLedgerCustomer('${esc(c.name)}')"><div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'No phone')}</div></div><span class="pill">Due ${money(c.due)}</span></div>`).join('');
+  box.classList.remove('hidden');
+}
+
+function selectLedgerCustomer(name){
+  const sel=document.getElementById('ledgerCustomer');
+  const inp=document.getElementById('ledgerSearch');
+  if(sel)sel.value=name;
+  if(inp)inp.value=name;
+  hideSearchDropdowns();
+  renderLedger();
+}
+
+function onLedgerSelectChange(){
+  const sel=document.getElementById('ledgerCustomer');
+  const inp=document.getElementById('ledgerSearch');
+  if(sel&&inp)inp.value=sel.value;
+  renderLedger();
 }
 
 function renderDash(){let wh=db.products.reduce((a,p)=>a+p.warehouse,0),van=db.products.reduce((a,p)=>a+p.van,0);let today=new Date().toLocaleDateString();let bills=db.bills.filter(b=>new Date(b.date).toLocaleDateString()===today);let sales=bills.reduce((a,b)=>a+b.total,0),pending=db.bills.reduce((a,b)=>a+b.due,0);dashWarehouse.textContent=wh;dashVan.textContent=van;dashSales.textContent=money(sales);dashPending.textContent=money(pending);dashProducts.innerHTML=db.products.map(p=>`<div class="item"><div class="row"><b>${esc(p.name)}</b><span class="pill">${p.pack}</span></div><div class="stockline muted"><span>Warehouse: ${p.warehouse}</span><span>Vehicle: ${p.van}</span></div></div>`).join('')}
@@ -82,32 +231,124 @@ function renderWarehouse(){warehouseList.innerHTML=db.products.map(p=>`<div clas
 function renderVehicle(){vehicleList.innerHTML=db.products.map(p=>`<div class="item row"><div><b>${esc(p.name)}</b><div class="muted">${p.pack}</div></div><strong>${p.van} pkt</strong></div>`).join('')}
 function addStock(){let p=db.products.find(x=>x.id===stockProduct.value),q=Number(stockQty.value);if(!p||!Number.isInteger(q)||q<=0)return alert('Enter a valid whole-number quantity.');p.warehouse+=q;db.movements.push({type:'Stock received',product:p.name,qty:q,date:new Date().toISOString()});stockQty.value='';persist();alert('Stock added to warehouse.')}
 function loadVehicle(){let p=db.products.find(x=>x.id===loadProduct.value),q=Number(loadQty.value);if(!p||!Number.isInteger(q)||q<=0)return alert('Enter a valid whole-number quantity.');if(q>p.warehouse)return alert('Not enough warehouse stock.');p.warehouse-=q;p.van+=q;db.movements.push({type:'Loaded to vehicle',product:p.name,qty:q,date:new Date().toISOString()});loadQty.value='';persist();alert('Vehicle stock updated.')}
-function syncRate(){if(!billProduct||!billRate)return;let p=db.products.find(x=>x.id===billProduct.value);if(p)billRate.value=(priceType.value==='mrp'?p.mrp:p.wholesale).toFixed(2)}
-billProduct?.addEventListener('change',syncRate);priceType?.addEventListener('change',syncRate);
+
+priceType?.addEventListener('change',()=>{
+  const active=db.products.filter(p=>p.active!==false);
+  active.forEach(p=>{
+    if(!billDraft[p.id])billDraft[p.id]={qty:'',rate:''};
+    billDraft[p.id].rate=(priceType.value==='mrp'?p.mrp:p.wholesale).toFixed(2);
+  });
+  renderBillTable();
+});
 paymentStatus?.addEventListener('change',()=>{
   paidWrap.classList.toggle('hidden',paymentStatus.value!=='Partial');
   payDetailsWrap.classList.toggle('hidden',paymentStatus.value==='Pending');
 });
-function addBillItem(){let p=db.products.find(x=>x.id===billProduct.value),q=Number(billQty.value),rate=Number(billRate.value);if(!p||!Number.isInteger(q)||q<=0||!Number.isFinite(rate)||rate<0)return alert('Check product, quantity and rate.');if(q>p.van-cart.filter(x=>x.pid===p.id).reduce((a,x)=>a+x.qty,0))return alert('Not enough vehicle stock for this item.');let found=cart.find(x=>x.pid===p.id&&x.rate===rate);if(found)found.qty+=q;else cart.push({pid:p.id,name:p.name,pack:p.pack,qty:q,rate});renderCart()}
-function renderCart(){cartList.innerHTML=cart.length?cart.map((x,i)=>`<div class="item row"><div><b>${esc(x.name)}</b><div class="muted">${x.qty} × ${money(x.rate)}</div></div><div class="row"><b>${money(x.qty*x.rate)}</b><button class="danger smallbtn" onclick="removeCart(${i})">Remove</button></div></div>`).join('')+`<div class="row" style="padding-top:12px"><b>Total</b><strong class="price">${money(cart.reduce((a,x)=>a+x.qty*x.rate,0))}</strong></div>`:'<div class="empty">No products added yet.</div>'}
-function removeCart(i){cart.splice(i,1);renderCart()}
+
+function renderBillTable(){
+  const tbody=document.getElementById('billItemsTable');
+  if(!tbody)return;
+  const active=db.products.filter(p=>p.active!==false);
+  const mode=document.getElementById('priceType')?.value||'wholesale';
+  if(!active.length){
+    tbody.innerHTML='<tr><td colspan="4" class="empty">No active products.</td></tr>';
+    recalcBillTotals();
+    return;
+  }
+  tbody.innerHTML=active.map(p=>{
+    if(!billDraft[p.id]){
+      billDraft[p.id]={qty:'',rate:(mode==='mrp'?p.mrp:p.wholesale).toFixed(2)};
+    }else if(billDraft[p.id].rate===''){
+      billDraft[p.id].rate=(mode==='mrp'?p.mrp:p.wholesale).toFixed(2);
+    }
+    const d=billDraft[p.id];
+    const qNum=Number(d.qty||0);
+    const rNum=Number(d.rate||0);
+    const rowTot=qNum>0?qNum*rNum:0;
+    const badge=p.van>0
+      ? `<span class="badge-avail">Avail: ${p.van} pkt</span>`
+      : `<span class="badge-zero">Out of stock (0)</span>`;
+    return `<tr>
+      <td><b>${esc(p.name)}</b> <span class="muted">(${esc(p.pack)})</span><br>${badge}</td>
+      <td><input type="number" min="0" step="0.01" value="${esc(d.rate)}" oninput="updateBillRow('${p.id}','rate',this.value)"></td>
+      <td><input type="number" min="0" max="${p.van}" step="1" placeholder="0" value="${esc(d.qty)}" ${p.van<=0?'disabled':''} oninput="updateBillRow('${p.id}','qty',this.value)"></td>
+      <td id="rowtot_${p.id}" style="font-weight:700;color:${rowTot>0?'#ff9bab':'var(--muted)'}">${money(rowTot)}</td>
+    </tr>`;
+  }).join('');
+  recalcBillTotals();
+}
+
+function updateBillRow(pid,field,val){
+  const p=db.products.find(x=>x.id===pid);
+  if(!p)return;
+  if(!billDraft[pid])billDraft[pid]={qty:'',rate:(priceType.value==='mrp'?p.mrp:p.wholesale).toFixed(2)};
+  billDraft[pid][field]=val;
+  const qNum=Number(billDraft[pid].qty||0);
+  const rNum=Number(billDraft[pid].rate||0);
+  const rowTot=qNum>0&&rNum>=0?qNum*rNum:0;
+  const cell=document.getElementById('rowtot_'+pid);
+  if(cell){
+    cell.textContent=money(rowTot);
+    cell.style.color=rowTot>0?'#ff9bab':'var(--muted)';
+  }
+  recalcBillTotals();
+}
+
+function recalcBillTotals(){
+  let totalAmt=0,totalPkts=0;
+  const active=db.products.filter(p=>p.active!==false);
+  active.forEach(p=>{
+    const d=billDraft[p.id];
+    if(!d)return;
+    const q=Number(d.qty||0);
+    const r=Number(d.rate||0);
+    if(q>0&&r>=0){
+      totalPkts+=q;
+      totalAmt+=q*r;
+    }
+  });
+  const pkEl=document.getElementById('billTotalPkts');
+  const totEl=document.getElementById('billGrandTotal');
+  if(pkEl)pkEl.textContent=totalPkts;
+  if(totEl)totEl.textContent=money(totalAmt);
+}
+
+function clearBillTable(){
+  Object.keys(billDraft).forEach(k=>{billDraft[k].qty='';});
+  renderBillTable();
+}
 
 function saveBill(){
   let name=custName.value.trim();
   if(!name)return alert('Enter customer or shop name.');
-  if(!cart.length)return alert('Add at least one product.');
-  for(let x of cart){let p=db.products.find(y=>y.id===x.pid);if(!p||p.van<x.qty)return alert('Vehicle stock changed. Please review the bill.')}
-  let total=cart.reduce((a,x)=>a+x.qty*x.rate,0),status=paymentStatus.value;
+  const items=[];
+  const active=db.products.filter(p=>p.active!==false);
+  for(const p of active){
+    const d=billDraft[p.id];
+    if(!d||d.qty===''||Number(d.qty)===0)continue;
+    const q=Number(d.qty);
+    const rate=Number(d.rate);
+    if(!Number.isInteger(q)||q<0)return alert('Enter valid whole-number quantity for '+p.name+'.');
+    if(!Number.isFinite(rate)||rate<0)return alert('Enter valid rate for '+p.name+'.');
+    if(q>p.van)return alert('Not enough vehicle stock for '+p.name+' (Available: '+p.van+' pkt).');
+    items.push({pid:p.id,name:p.name,pack:p.pack,qty:q,rate});
+  }
+  if(!items.length)return alert('Enter quantity for at least one product.');
+
+  let total=items.reduce((a,x)=>a+x.qty*x.rate,0),status=paymentStatus.value;
   let paid=status==='Paid'?total:status==='Pending'?0:Number(paidAmount.value||0);
   if(paid<0||paid>total)return alert('Amount received must be between ₹0 and bill total.');
   const pDate=billPayDate.value||todayISO();
   const pMode=billPayMode.value||'Cash';
   const payments=paid>0?[{id:'pay_'+Date.now(),date:pDate,amount:paid,mode:pMode}]:[];
-  let bill={id:'MJ'+Date.now().toString().slice(-8),date:new Date().toISOString(),customer:name,phone:custPhone.value.trim(),items:cart.map(x=>({...x})),total,paid,due:total-paid,status:paid===total?'Paid':paid===0?'Pending':'Partial',payments};
-  cart.forEach(x=>{db.products.find(p=>p.id===x.pid).van-=x.qty});
+  let bill={id:'MJ'+Date.now().toString().slice(-8),date:new Date().toISOString(),customer:name,phone:custPhone.value.trim(),items,total,paid,due:total-paid,status:paid===total?'Paid':paid===0?'Pending':'Partial',payments};
+  items.forEach(x=>{db.products.find(p=>p.id===x.pid).van-=x.qty});
   db.bills.unshift(bill);
-  db.movements.push({type:'Sale',product:cart.map(x=>x.name).join(', '),qty:cart.reduce((a,x)=>a+x.qty,0),date:bill.date});
-  cart=[];renderCart();showInvoice(bill);persist();
+  db.movements.push({type:'Sale',product:items.map(x=>x.name).join(', '),qty:items.reduce((a,x)=>a+x.qty,0),date:bill.date});
+  clearBillTable();
+  paidAmount.value='0';
+  showInvoice(bill);
+  persist();
   alert('Bill saved. Use “Print / Save PDF” on the invoice.');
 }
 
@@ -122,7 +363,7 @@ function renderLedger(){
     ledgerHistory.innerHTML='<div class="empty">Create a bill to see customer ledger.</div>';
     return;
   }
-  sel.innerHTML=custs.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+  sel.innerHTML=custs.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}${c.phone?' ('+esc(c.phone)+')':''}</option>`).join('');
   if(custs.some(c=>c.name===prev))sel.value=prev;
   const cur=custs.find(c=>c.name===sel.value)||custs[0];
   const totalBilled=cur.bills.reduce((s,b)=>s+Number(b.total||0),0);
@@ -178,7 +419,11 @@ Total: ${money(b.total)}
 Paid: ${money(b.paid)}
 Balance: ${money(b.due)}
 Thank you!`;if(navigator.share){try{await navigator.share({title:'MJÖLNIR Invoice '+b.id,text:textMsg})}catch(e){}}else{try{await navigator.clipboard.writeText(textMsg);alert('Bill summary copied. You can paste it into WhatsApp.')}catch(e){alert(textMsg)}}}
-function renderHistory(){historyList.innerHTML=db.bills.length?db.bills.map(b=>{const lastPay=(b.payments&&b.payments.length)?` · Last: ${b.payments[b.payments.length-1].mode} (${b.payments[b.payments.length-1].date})`:'';return `<div class="item"><div class="row"><b>${esc(b.customer)}</b><span class="pill">${b.status}</span></div><div class="muted">${esc(b.id)} · ${new Date(b.date).toLocaleString()}${esc(lastPay)}</div><div class="row" style="margin-top:7px"><b>${money(b.total)}</b><span class="muted">Due ${money(b.due)}</span></div><div class="actions"><button class="secondary smallbtn" onclick="viewSavedBill('${b.id}')">View / PDF</button></div></div>`}).join(''):'<div class="empty">No bills yet.</div>'}
+function renderHistory(){
+  const q=(document.getElementById('historySearch')?.value||'').trim().toLowerCase();
+  const list=db.bills.filter(b=>!q||(b.customer||'').toLowerCase().includes(q)||(b.phone||'').toLowerCase().includes(q)||(b.id||'').toLowerCase().includes(q));
+  historyList.innerHTML=list.length?list.map(b=>{const lastPay=(b.payments&&b.payments.length)?` · Last: ${b.payments[b.payments.length-1].mode} (${b.payments[b.payments.length-1].date})`:'';return `<div class="item"><div class="row"><b>${esc(b.customer)}</b><span class="pill">${b.status}</span></div><div class="muted">${esc(b.id)} · ${new Date(b.date).toLocaleString()}${esc(lastPay)}</div><div class="row" style="margin-top:7px"><b>${money(b.total)}</b><span class="muted">Due ${money(b.due)}</span></div><div class="actions"><button class="secondary smallbtn" onclick="viewSavedBill('${b.id}')">View / PDF</button></div></div>`}).join(''):'<div class="empty">No matching bills.</div>';
+}
 function renderSettings(){bizName.value=db.settings.name;bizPhone.value=db.settings.phone;bizAddress.value=db.settings.address;bizTag.value=db.settings.tag;productSettings.innerHTML=db.products.map(p=>`<div class="card"><div class="row"><b>${esc(p.name)} · ${p.pack}</b><span class="pill">${p.active===false?'Inactive':'Active'}</span></div><div class="two"><div class="field"><label>MRP (₹)</label><input type="number" min="0" step="0.01" id="mrp_${p.id}" value="${p.mrp}"></div><div class="field"><label>Wholesale (₹)</label><input type="number" min="0" step="0.01" id="wh_${p.id}" value="${p.wholesale}"></div></div><div class="actions"><button class="secondary smallbtn" onclick="savePrice('${p.id}')">Save prices</button><button class="${p.active===false?'secondary':'danger'} smallbtn" onclick="toggleProduct('${p.id}')">${p.active===false?'Activate':'Deactivate'}</button></div>${p.active===false?'<div class="muted">Inactive products are hidden from new stock, vehicle and billing selections. Old bills and stock records are kept.</div>':''}</div>`).join('')}
 
 function toggleProduct(id){let p=db.products.find(x=>x.id===id);if(!p)return;if(p.active===false){if(!confirm('Activate '+p.name+' again?'))return;p.active=true;}else{if(!confirm('Deactivate '+p.name+'? It will be hidden from new stock, vehicle and billing selections. Existing stock and saved bills will be kept.'))return;p.active=false;}persist();alert(p.active===false?'Product deactivated. Existing stock and bills are kept.':'Product activated. It is available for new entries again.')}
@@ -187,6 +432,6 @@ function saveSettings(){db.settings={name:bizName.value.trim()||'MJÖLNIR',phone
 function savePrice(id){let p=db.products.find(x=>x.id===id),m=Number(document.getElementById('mrp_'+id).value),w=Number(document.getElementById('wh_'+id).value);if(m<0||w<0||!Number.isFinite(m)||!Number.isFinite(w))return alert('Enter valid prices.');p.mrp=m;p.wholesale=w;persist();alert('Prices updated.')}
 function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mjolnir-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
 function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.products||!x.bills)throw Error();db=x;migrateBills();persist();alert('Backup restored.')}catch(err){alert('This backup file is not valid.')}};r.readAsText(f);e.target.value=''}
-function resetData(){if(confirm('This permanently deletes all stock, bills and settings saved on this device. Continue?')&&confirm('Are you absolutely sure?')){db=structuredClone(defaults);cart=[];persist();renderCart();alert('App data reset.')}}
-renderAll();renderCart();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+function resetData(){if(confirm('This permanently deletes all stock, bills and settings saved on this device. Continue?')&&confirm('Are you absolutely sure?')){db=structuredClone(defaults);billDraft={};persist();alert('App data reset.')}}
+renderAll();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
