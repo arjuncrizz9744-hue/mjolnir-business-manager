@@ -165,8 +165,7 @@ const KEY='mjolnir_manager_v1';
 const defaults={products:[{id:'p1',name:'Pakkavada',pack:'150g',mrp:60,wholesale:60,warehouse:0,van:0},{id:'p2',name:'Banana Chips',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0},{id:'p3',name:'Tapioca Chips',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0},{id:'p4',name:'Tapioca Stick',pack:'150g',mrp:80,wholesale:80,warehouse:0,van:0}],bills:[],customers:[],customerSeq:1,settings:{name:'MJÖLNIR',phone:'',address:'',tag:'Feel the Taste'},movements:[]};
 let db=loadDB(),billDraft={},editingCustKey=null;
 const todayISO=()=>new Date().toISOString().slice(0,10);
-if(billPayDate)billPayDate.value=todayISO();
-if(ledPayDate)ledPayDate.value=todayISO();
+
 
 function formatCustCode(num){
   return 'CUST-'+String(Math.max(1,Number(num||1))).padStart(4,'0');
@@ -740,14 +739,7 @@ function invoiceHTML(b){
 }
 function viewSavedBill(id){let b=db.bills.find(x=>x.id===id);if(!b)return alert('Saved bill not found.');go('billing');showInvoice(b)}
 function showInvoice(b){invoicePrint.classList.remove('hidden');invoicePrint.innerHTML=invoiceHTML(b)+`<div class="no-print actions"><button class="primary" onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="shareBill('${b.id}')">Share bill</button><button class="secondary" onclick="invoicePrint.classList.add('hidden')">Close</button></div>`;invoicePrint.scrollIntoView({behavior:'smooth'})}
-async function shareBill(id){let b=db.bills.find(x=>x.id===id);if(!b)return;let textMsg=`${db.settings.name}
-Invoice: ${b.id}
-${b.custId?'ID: '+b.custId+'
-':''}Customer: ${b.customer}
-Total: ${money(b.total)}
-Paid: ${money(b.paid)}
-Balance: ${money(b.due)}
-Thank you!`;if(navigator.share){try{await navigator.share({title:'MJÖLNIR Invoice '+b.id,text:textMsg})}catch(e){}}else{try{await navigator.clipboard.writeText(textMsg);alert('Bill summary copied. You can paste it into WhatsApp.')}catch(e){alert(textMsg)}}}
+async function shareBill(id){let b=db.bills.find(x=>x.id===id);if(!b)return;let textMsg=[db.settings.name,'Invoice: '+b.id,b.custId?'ID: '+b.custId:'','Customer: '+b.customer,'Total: '+money(b.total),'Paid: '+money(b.paid),'Balance: '+money(b.due),'Thank you!'].filter(Boolean).join('\n');if(navigator.share){try{await navigator.share({title:'MJÖLNIR Invoice '+b.id,text:textMsg})}catch(e){}}else{try{await navigator.clipboard.writeText(textMsg);alert('Bill summary copied. You can paste it into WhatsApp.')}catch(e){alert(textMsg)}}}
 function renderHistory(){
   const q=(document.getElementById('historySearch')?.value||'').trim().toLowerCase();
   const list=db.bills.filter(b=>!q||[b.custId,b.customer,b.phone,b.id].some(v=>String(v||'').toLowerCase().includes(q)));
@@ -762,5 +754,5 @@ function savePrice(id){let p=db.products.find(x=>x.id===id),m=Number(document.ge
 function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mjolnir-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
 function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.products||!x.bills)throw Error();db=x;migrateBills();persist();alert('Backup restored.')}catch(err){alert('This backup file is not valid.')}};r.readAsText(f);e.target.value=''}
 function resetData(){if(confirm('This permanently deletes all stock, bills and settings saved on this device. Continue?')&&confirm('Are you absolutely sure?')){db=structuredClone(defaults);billDraft={};editingCustKey=null;persist();alert('App data reset.')}}
-renderAll();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if(typeof billPayDate!=='undefined'&&billPayDate)billPayDate.value=todayISO();if(typeof ledPayDate!=='undefined'&&ledPayDate)ledPayDate.value=todayISO();renderAll();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
